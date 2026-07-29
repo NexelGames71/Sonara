@@ -25,10 +25,19 @@ function sonaraApiUrls() {
   const fallback = process.env.SONARA_API_FALLBACK_URL
     ? normalizeUrl(process.env.SONARA_API_FALLBACK_URL)
     : "http://localhost:8003";
+  const productionFallback = normalizeUrl(
+    process.env.SONARA_API_PROXY_URL || "http://api.sonara.trynexa-ai.com"
+  );
   const preferLocal =
     process.env.SONARA_TTS_PREFER_LOCAL === "1" ||
     (process.env.NODE_ENV !== "production" && fallback.includes("localhost"));
-  return Array.from(new Set(preferLocal ? [fallback, primary] : [primary, fallback]));
+  return Array.from(
+    new Set(
+      preferLocal
+        ? [fallback, primary, productionFallback]
+        : [primary, productionFallback, fallback]
+    )
+  );
 }
 
 function errorMessage(status: number, body: string) {
