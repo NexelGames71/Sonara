@@ -27,6 +27,7 @@ const NAV: AdminNavItem[] = [
   { href: "/admin/highlights", label: "Highlights" },
   { href: "/admin/templates", label: "Templates" },
   { href: "/admin/docs", label: "Docs" },
+  { href: "/admin/legal", label: "Legal" },
   { href: "/admin/text-to-speech", label: "Text to Speech" },
   { href: "/admin/promo-card", label: "Promo card" },
   { href: "/admin/card-backgrounds", label: "Card backgrounds" },

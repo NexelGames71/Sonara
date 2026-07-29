@@ -65,7 +65,7 @@ export default function AdminPageStatusPage() {
         the app navigation and their backend actions are blocked.
       </p>
 
-      {error && <p className="mt-3 text-sm text-red-700">{error}</p>}
+      {error && <p className="mt-3 text-sm text-[var(--color-ember-orange)]">{error}</p>}
 
       <div className="mt-6 max-w-3xl divide-y divide-[var(--color-stone)] rounded-[20px] border border-[var(--color-stone)] bg-[var(--color-eggshell)]">
         {PAGE_FLAGS.map((flag) => {
@@ -82,14 +82,14 @@ export default function AdminPageStatusPage() {
                   <span
                     className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${
                       enabled
-                        ? "bg-emerald-100 text-emerald-800"
+                        ? "bg-[rgba(27,175,122,0.14)] text-[#1baf7a]"
                         : "bg-[var(--color-warm-taupe)] text-[var(--color-smoke)]"
                     }`}
                   >
                     {enabled ? "Active" : "Off"}
                   </span>
                   {saved === flag.key && (
-                    <span className="text-xs text-emerald-700">Saved</span>
+                    <span className="text-xs text-[#1baf7a]">Saved</span>
                   )}
                 </div>
                 <p className="mt-1 text-sm text-[var(--color-smoke)]">

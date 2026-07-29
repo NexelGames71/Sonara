@@ -142,22 +142,17 @@ export function AudioPlayerBar({
             <span className="w-9 shrink-0 text-[10px] tabular-nums text-[var(--color-ink-muted)]">
               {fmtTime(duration)}
             </span>
-            {/* Play/pause button — the original PNG orb, sitting above
-                the progress bar, centered. */}
             <button
+              type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 toggle();
               }}
-              className="absolute left-1/2 top-0 z-10 flex h-9 w-9 -translate-x-1/2 items-center justify-center border-0 bg-transparent p-0 transition-transform hover:scale-105"
+              className="absolute left-1/2 top-0 z-10 flex h-9 w-9 -translate-x-1/2 items-center justify-center rounded-full border border-[var(--color-line)] bg-[var(--color-ink)] text-[var(--color-paper)] shadow-sm transition-colors hover:bg-[var(--color-graphite)] focus:outline-none focus:ring-2 focus:ring-[var(--color-ink)]/20"
               style={{ transform: "translate(-50%, -10%)" }}
               aria-label={playing ? "Pause" : "Play"}
             >
-              <img
-                src={playing ? "/images/pause.png" : "/images/play.png"}
-                alt={playing ? "Pause" : "Play"}
-                className="h-full w-full object-contain"
-              />
+              <IonIcon name={playing ? "pause" : "play"} size={17} />
             </button>
           </div>
         </div>

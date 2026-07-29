@@ -152,8 +152,8 @@ export default function AdminAnnouncementsPage() {
         </div>
       </div>
 
-      {error && <p className="mt-4 text-sm text-red-700">{error}</p>}
-      {notice && <p className="mt-4 text-sm text-emerald-700">{notice}</p>}
+      {error && <p className="mt-4 text-sm text-[var(--color-ember-orange)]">{error}</p>}
+      {notice && <p className="mt-4 text-sm text-[#1baf7a]">{notice}</p>}
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
         <section className="rounded-[20px] border border-[var(--color-stone)] bg-white p-5">

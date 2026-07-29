@@ -160,7 +160,7 @@ export default function PricingPage() {
         </div>
 
         {error && (
-          <p className="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+          <p className="mb-6 rounded-xl border border-[rgba(255,71,4,0.25)] bg-[rgba(255,71,4,0.08)] px-4 py-3 text-sm text-[var(--color-ember-orange)]">
             {error}
           </p>
         )}

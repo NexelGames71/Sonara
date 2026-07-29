@@ -1,12 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { FlagIcon } from "./FlagIcon";
 import { IonIcon } from "./IonIcon";
 import { VoiceAvatar } from "./VoiceAvatar";
 import { PlayOverlayButton } from "./audio/PlayOverlayButton";
-import { setVoiceFavorite, trackPageEvent, type Voice } from "@/lib/api";
+import {
+  previewUrl,
+  setVoiceFavorite,
+  trackPageEvent,
+  type Voice,
+} from "@/lib/api";
 import { flagForVoice, languageMeta } from "@/lib/voiceMeta";
 
 /**
@@ -21,12 +26,16 @@ export function VoiceCard({
   showCategory = true,
   favorite = false,
   onFavoriteChange,
+  previewing = false,
+  onPreview,
 }: {
   voice: Voice;
   href?: string;
   showCategory?: boolean;
   favorite?: boolean;
   onFavoriteChange?: (voiceId: string, favorite: boolean) => void;
+  previewing?: boolean;
+  onPreview?: (voice: Voice) => void;
 }) {
   const [isFavorite, setIsFavorite] = useState(favorite);
   const lang = languageMeta(voice.language);
@@ -42,6 +51,12 @@ export function VoiceCard({
   useEffect(() => {
     setIsFavorite(favorite);
   }, [favorite]);
+
+  function handlePreview(e: MouseEvent) {
+    e.preventDefault();
+    e.stopPropagation();
+    onPreview?.(voice);
+  }
 
   function toggleFavorite() {
     const next = !isFavorite;
@@ -120,22 +135,46 @@ export function VoiceCard({
             className="h-[52px] w-[52px]"
           />
           {previewable && (
-            <PlayOverlayButton
-              src={`/api/voices/${voice.id}/preview`}
-              name={voice.name}
-              size={30}
-              iconSize={14}
-              onPlayStart={() =>
-                trackPageEvent({
-                  path:
-                    typeof window !== "undefined"
-                      ? window.location.pathname
-                      : "/voices",
-                  event_type: "voice_preview",
-                  voice_id: voice.id,
-                })
-              }
-            />
+            onPreview ? (
+              <button
+                type="button"
+                onClick={handlePreview}
+                aria-label={
+                  previewing
+                    ? `Pause ${voice.name} preview`
+                    : `Play ${voice.name} preview`
+                }
+                className={`absolute inset-0 flex items-center justify-center text-white transition-all ${
+                  previewing
+                    ? "bg-black/30"
+                    : "bg-black/0 opacity-0 group-hover:bg-black/30 group-hover:opacity-100"
+                }`}
+              >
+                <span
+                  className="flex items-center justify-center rounded-full bg-white/95 text-[var(--color-ink)]"
+                  style={{ height: 30, width: 30 }}
+                >
+                  <IonIcon name={previewing ? "pause" : "play"} size={14} />
+                </span>
+              </button>
+            ) : (
+              <PlayOverlayButton
+                src={previewUrl(voice.id)}
+                name={voice.name}
+                size={30}
+                iconSize={14}
+                onPlayStart={() =>
+                  trackPageEvent({
+                    path:
+                      typeof window !== "undefined"
+                        ? window.location.pathname
+                        : "/voices",
+                    event_type: "voice_preview",
+                    voice_id: voice.id,
+                  })
+                }
+              />
+            )
           )}
         </div>
 
@@ -171,7 +210,7 @@ export function VoiceCard({
                 ? `Remove ${voice.name} from favorites`
                 : `Add ${voice.name} to favorites`
             }
-            className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-white"
+            className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-[var(--color-warm-taupe)]"
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
@@ -181,13 +220,13 @@ export function VoiceCard({
             <IonIcon
               name={isFavorite ? "heart" : "heart-outline"}
               size={18}
-              className={isFavorite ? "text-red-600" : undefined}
+              className={isFavorite ? "text-[var(--color-ember-orange)]" : undefined}
             />
           </button>
           <button
             type="button"
             aria-label={`Add ${voice.name}`}
-            className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-white"
+            className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-[var(--color-warm-taupe)]"
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
@@ -199,8 +238,12 @@ export function VoiceCard({
             <button
               type="button"
               aria-label={`Preview ${voice.name}`}
-              className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-white"
+              className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-[var(--color-warm-taupe)]"
               onClick={(e) => {
+                if (onPreview) {
+                  handlePreview(e);
+                  return;
+                }
                 e.preventDefault();
                 e.stopPropagation();
                 const player = e.currentTarget
@@ -217,7 +260,7 @@ export function VoiceCard({
           <button
             type="button"
             aria-label={`${voice.name} options`}
-            className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-white"
+            className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-[var(--color-warm-taupe)]"
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();

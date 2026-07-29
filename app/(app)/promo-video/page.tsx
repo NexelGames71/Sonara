@@ -195,7 +195,7 @@ export default function PromoVideoPage() {
               <input
                 value={productName}
                 onChange={(e) => setProductName(e.target.value)}
-                className="w-full rounded-xl border border-[var(--color-line)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--color-ink)]"
+                className="w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-eggshell)] px-3 py-2 text-sm outline-none focus:border-[var(--color-ink)]"
                 maxLength={160}
               />
             </Field>
@@ -204,7 +204,7 @@ export default function PromoVideoPage() {
               <textarea
                 value={productDescription}
                 onChange={(e) => setProductDescription(e.target.value)}
-                className="min-h-28 w-full resize-none rounded-xl border border-[var(--color-line)] bg-white px-3 py-2 text-sm leading-6 outline-none focus:border-[var(--color-ink)]"
+                className="min-h-28 w-full resize-none rounded-xl border border-[var(--color-line)] bg-[var(--color-eggshell)] px-3 py-2 text-sm leading-6 outline-none focus:border-[var(--color-ink)]"
                 maxLength={800}
               />
             </Field>
@@ -214,7 +214,7 @@ export default function PromoVideoPage() {
                 <input
                   value={audience}
                   onChange={(e) => setAudience(e.target.value)}
-                  className="w-full rounded-xl border border-[var(--color-line)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--color-ink)]"
+                  className="w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-eggshell)] px-3 py-2 text-sm outline-none focus:border-[var(--color-ink)]"
                   maxLength={220}
                 />
               </Field>
@@ -222,7 +222,7 @@ export default function PromoVideoPage() {
                 <input
                   value={callToAction}
                   onChange={(e) => setCallToAction(e.target.value)}
-                  className="w-full rounded-xl border border-[var(--color-line)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--color-ink)]"
+                  className="w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-eggshell)] px-3 py-2 text-sm outline-none focus:border-[var(--color-ink)]"
                   maxLength={160}
                 />
               </Field>
@@ -232,7 +232,7 @@ export default function PromoVideoPage() {
               <select
                 value={style}
                 onChange={(e) => setStyle(e.target.value)}
-                className="w-full rounded-xl border border-[var(--color-line)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--color-ink)]"
+                className="w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-eggshell)] px-3 py-2 text-sm outline-none focus:border-[var(--color-ink)]"
               >
                 {STYLE_PRESETS.map((preset) => (
                   <option key={preset} value={preset}>
@@ -251,7 +251,7 @@ export default function PromoVideoPage() {
                   className={`rounded-xl border px-3 py-2 text-sm font-medium ${
                     aspectRatio === aspect
                       ? "border-black bg-black text-white"
-                      : "border-[var(--color-line)] bg-white text-[var(--color-ink)]"
+                      : "border-[var(--color-line)] bg-[var(--color-eggshell)] text-[var(--color-ink)]"
                   }`}
                 >
                   {aspect}
@@ -267,7 +267,7 @@ export default function PromoVideoPage() {
                   max={3}
                   value={durationSeconds}
                   onChange={(e) => setDurationSeconds(Number(e.target.value))}
-                  className="w-full rounded-xl border border-[var(--color-line)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--color-ink)]"
+                  className="w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-eggshell)] px-3 py-2 text-sm outline-none focus:border-[var(--color-ink)]"
                 />
               </Field>
               <Field label="Seed">
@@ -276,7 +276,7 @@ export default function PromoVideoPage() {
                   value={seed}
                   onChange={(e) => setSeed(e.target.value.replace(/\D/g, ""))}
                   placeholder="Auto"
-                  className="w-full rounded-xl border border-[var(--color-line)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--color-ink)]"
+                  className="w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-eggshell)] px-3 py-2 text-sm outline-none focus:border-[var(--color-ink)]"
                 />
               </Field>
             </div>
@@ -286,7 +286,7 @@ export default function PromoVideoPage() {
             </div>
 
             {error && (
-              <div className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs leading-5 text-red-700">
+              <div className="rounded-xl border border-[rgba(255,71,4,0.25)] bg-[rgba(255,71,4,0.08)] px-3 py-2 text-xs leading-5 text-[var(--color-ember-orange)]">
                 {error}
               </div>
             )}
@@ -330,7 +330,7 @@ export default function PromoVideoPage() {
               <a
                 href={active.objectUrl}
                 download={`sonara_promo_${active.id.slice(0, 8)}.mp4`}
-                className="inline-flex items-center gap-2 rounded-full border border-[var(--color-line)] bg-white px-3 py-2 text-xs font-medium"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--color-line)] bg-[var(--color-eggshell)] px-3 py-2 text-xs font-medium"
               >
                 <IonIcon name="download-outline" size={14} />
                 Download
@@ -386,7 +386,7 @@ export default function PromoVideoPage() {
               key={video.id}
               type="button"
               onClick={() => setActive(video)}
-              className="overflow-hidden rounded-2xl border border-[var(--color-line)] bg-white text-left transition-colors hover:border-black"
+              className="overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-eggshell)] text-left transition-colors hover:border-black"
             >
               <div className="flex aspect-video items-center justify-center bg-black">
                 {video.objectUrl ? (
@@ -419,7 +419,7 @@ export default function PromoVideoPage() {
                   {new Date(video.created_at).toLocaleString()}
                 </div>
                 {video.status === "failed" && video.error && (
-                  <div className="mt-2 line-clamp-2 text-xs leading-5 text-red-700">
+                  <div className="mt-2 line-clamp-2 text-xs leading-5 text-[var(--color-ember-orange)]">
                     {video.error}
                   </div>
                 )}
@@ -458,12 +458,12 @@ function StatusPill({
   const tone =
     normalized === "failed"
       ? dark
-        ? "bg-red-500/20 text-red-100"
-        : "bg-red-50 text-red-700"
+        ? "bg-[#e34948]/20 text-red-100"
+        : "bg-[rgba(255,71,4,0.08)] text-[var(--color-ember-orange)]"
       : normalized === "completed"
         ? dark
-          ? "bg-emerald-500/20 text-emerald-100"
-          : "bg-emerald-50 text-emerald-700"
+          ? "bg-[#1baf7a]/20 text-emerald-100"
+          : "bg-[rgba(27,175,122,0.10)] text-[#1baf7a]"
         : dark
           ? "bg-white/10 text-white"
           : "bg-black text-white";

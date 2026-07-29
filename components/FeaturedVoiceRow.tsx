@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { FlagIcon } from "./FlagIcon";
 import { IonIcon } from "./IonIcon";
-import type { Voice } from "@/lib/api";
+import { previewUrl, type Voice } from "@/lib/api";
 import { flagForVoice, languageMeta } from "@/lib/voiceMeta";
 
 /**
@@ -16,17 +16,38 @@ import { flagForVoice, languageMeta } from "@/lib/voiceMeta";
  * PlayOverlayButton (used in VoiceCard), so it owns its own audio state
  * rather than forcing a shared primitive that would drift.
  */
-export function FeaturedVoiceRow({ voices }: { voices: Voice[] }) {
+export function FeaturedVoiceRow({
+  voices,
+  previewingId,
+  onPreview,
+}: {
+  voices: Voice[];
+  previewingId?: string | null;
+  onPreview?: (voice: Voice) => void;
+}) {
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       {voices.slice(0, 2).map((v) => (
-        <FeaturedCard key={v.id} voice={v} />
+        <FeaturedCard
+          key={v.id}
+          voice={v}
+          previewing={previewingId === v.id}
+          onPreview={onPreview}
+        />
       ))}
     </div>
   );
 }
 
-function FeaturedCard({ voice }: { voice: Voice }) {
+function FeaturedCard({
+  voice,
+  previewing = false,
+  onPreview,
+}: {
+  voice: Voice;
+  previewing?: boolean;
+  onPreview?: (voice: Voice) => void;
+}) {
   const [playing, setPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const lang = languageMeta(voice.language);
@@ -94,18 +115,29 @@ function FeaturedCard({ voice }: { voice: Voice }) {
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
-              setPlaying((p) => !p);
+              if (onPreview) onPreview(voice);
+              else setPlaying((p) => !p);
             }}
-            aria-label={playing ? `Pause ${voice.name} preview` : `Play ${voice.name} preview`}
+            aria-label={
+              onPreview
+                ? previewing
+                  ? `Pause ${voice.name} preview`
+                  : `Play ${voice.name} preview`
+                : playing
+                ? `Pause ${voice.name} preview`
+                : `Play ${voice.name} preview`
+            }
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--color-clay)] text-white transition-transform hover:scale-105"
           >
-            <IonIcon name={playing ? "pause" : "play"} size={18} />
-            <audio
-              ref={audioRef}
-              src={`/api/voices/${voice.id}/preview`}
-              onEnded={() => setPlaying(false)}
-              preload="none"
-            />
+            <IonIcon name={(onPreview ? previewing : playing) ? "pause" : "play"} size={18} />
+            {!onPreview && (
+              <audio
+                ref={audioRef}
+                src={previewUrl(voice.id)}
+                onEnded={() => setPlaying(false)}
+                preload="none"
+              />
+            )}
           </button>
         )}
       </div>

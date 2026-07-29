@@ -148,7 +148,7 @@ export default function AdminTemplatesPage() {
         )}
       </div>
 
-      {error && <p className="mt-3 text-sm text-red-700">{error}</p>}
+      {error && <p className="mt-3 text-sm text-[var(--color-ember-orange)]">{error}</p>}
 
       <form
         onSubmit={save}

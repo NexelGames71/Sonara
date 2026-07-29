@@ -313,8 +313,8 @@ export default function AdminPromoCardPage() {
         </div>
       </div>
 
-      {error && <p className="mt-4 text-sm text-red-700">{error}</p>}
-      {saved && <p className="mt-4 text-sm text-emerald-800">Saved.</p>}
+      {error && <p className="mt-4 text-sm text-[var(--color-ember-orange)]">{error}</p>}
+      {saved && <p className="mt-4 text-sm text-[#1baf7a]">Saved.</p>}
 
       <section className="mt-6 rounded-[20px] border border-[var(--color-stone)] bg-white p-4">
         <div className="mb-3 flex items-center justify-between gap-3">
@@ -409,8 +409,8 @@ export default function AdminPromoCardPage() {
                   <span
                     className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                       card.active
-                        ? "bg-emerald-50 text-emerald-800"
-                        : "bg-red-50 text-red-700"
+                        ? "bg-[rgba(27,175,122,0.10)] text-[#1baf7a]"
+                        : "bg-[rgba(255,71,4,0.08)] text-[var(--color-ember-orange)]"
                     }`}
                   >
                     {card.active ? "Active" : "Off"}
@@ -457,7 +457,7 @@ export default function AdminPromoCardPage() {
                 type="button"
                 onClick={removeCard}
                 disabled={cards.length <= 1}
-                className="rounded-full border border-red-200 px-3 py-1.5 text-xs font-medium text-red-700 disabled:opacity-40"
+                className="rounded-full border border-[rgba(255,71,4,0.25)] px-3 py-1.5 text-xs font-medium text-[var(--color-ember-orange)] disabled:opacity-40"
               >
                 Remove
               </button>

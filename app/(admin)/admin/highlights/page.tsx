@@ -77,7 +77,7 @@ export default function AdminHighlightsPage() {
       <p className="mt-1 text-sm text-[var(--color-smoke)]">
         Featured voices and banners for the library homepage.
       </p>
-      {error && <p className="mt-3 text-sm text-red-700">{error}</p>}
+      {error && <p className="mt-3 text-sm text-[var(--color-ember-orange)]">{error}</p>}
       <form
         onSubmit={save}
         className="mt-6 space-y-2 rounded-[20px] border border-[var(--color-stone)] p-4"

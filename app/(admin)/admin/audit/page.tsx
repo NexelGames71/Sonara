@@ -32,7 +32,7 @@ export default function AdminAuditPage() {
   return (
     <div>
       <h1 className="font-display text-3xl">Audit log</h1>
-      {error && <p className="mt-3 text-sm text-red-700">{error}</p>}
+      {error && <p className="mt-3 text-sm text-[var(--color-ember-orange)]">{error}</p>}
       <ul className="mt-6 divide-y divide-[var(--color-stone)] rounded-[20px] border border-[var(--color-stone)]">
         {rows.length === 0 && (
           <li className="px-4 py-6 text-sm text-[var(--color-ash)]">

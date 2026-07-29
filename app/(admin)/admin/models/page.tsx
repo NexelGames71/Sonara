@@ -36,7 +36,7 @@ export default function AdminModelsPage() {
   return (
     <div>
       <h1 className="font-display text-3xl">Models</h1>
-      {error && <p className="mt-3 text-sm text-red-700">{error}</p>}
+      {error && <p className="mt-3 text-sm text-[var(--color-ember-orange)]">{error}</p>}
       <ul className="mt-6 divide-y divide-[var(--color-stone)] rounded-[20px] border border-[var(--color-stone)]">
         {rows.map((m) => (
           <li key={m.id} className="flex items-center justify-between px-4 py-3 text-sm">

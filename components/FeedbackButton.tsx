@@ -64,7 +64,7 @@ export function FeedbackButton() {
         createPortal(
           <div className="fixed inset-0 z-[999] overflow-y-auto bg-black/35 px-4 py-6 sm:py-8">
             <div className="flex min-h-full items-start justify-center sm:items-center">
-              <div className="flex max-h-[calc(100vh-3rem)] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-[var(--color-stone)] bg-white shadow-[0_24px_80px_rgba(0,0,0,0.24)]">
+              <div className="flex max-h-[calc(100vh-3rem)] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-[var(--color-stone)] bg-[var(--color-eggshell)] shadow-[var(--shadow-lift)]">
             <div className="shrink-0 flex items-start justify-between gap-4 border-b border-[var(--color-stone)] px-5 py-4">
               <div>
                 <h2 className="text-base font-semibold text-[var(--color-ink)]">
@@ -86,7 +86,7 @@ export function FeedbackButton() {
 
             {sent ? (
               <div className="overflow-y-auto px-5 py-8 text-center">
-                <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
+                <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-warm-taupe)] text-[#1baf7a]">
                   <IonIcon name="checkmark-outline" size={22} />
                 </div>
                 <p className="mt-3 text-sm font-medium text-[var(--color-ink)]">
@@ -113,7 +113,7 @@ export function FeedbackButton() {
                   <select
                     value={category}
                     onChange={(event) => setCategory(event.target.value)}
-                    className="h-10 w-full rounded-lg border border-[var(--color-stone)] bg-white px-3 text-sm focus:border-[var(--color-ink)] focus:outline-none"
+                    className="h-10 w-full rounded-lg border border-[var(--color-stone)] bg-[var(--color-eggshell)] px-3 text-sm focus:border-[var(--color-ink)] focus:outline-none"
                   >
                     {CATEGORIES.map((item) => (
                       <option key={item.value} value={item.value}>
@@ -131,7 +131,7 @@ export function FeedbackButton() {
                     onChange={(event) => setSubject(event.target.value)}
                     maxLength={160}
                     required
-                    className="h-10 w-full rounded-lg border border-[var(--color-stone)] bg-white px-3 text-sm focus:border-[var(--color-ink)] focus:outline-none"
+                    className="h-10 w-full rounded-lg border border-[var(--color-stone)] bg-[var(--color-eggshell)] px-3 text-sm focus:border-[var(--color-ink)] focus:outline-none"
                     placeholder="What should we look at?"
                   />
                 </div>
@@ -146,13 +146,13 @@ export function FeedbackButton() {
                     maxLength={5000}
                     required
                     rows={6}
-                    className="w-full resize-none rounded-lg border border-[var(--color-stone)] bg-white px-3 py-2 text-sm focus:border-[var(--color-ink)] focus:outline-none"
+                    className="w-full resize-none rounded-lg border border-[var(--color-stone)] bg-[var(--color-eggshell)] px-3 py-2 text-sm focus:border-[var(--color-ink)] focus:outline-none"
                     placeholder="Include what happened, what you expected, and any page or voice involved."
                   />
                 </div>
-                {error && <p className="text-sm text-red-700">{error}</p>}
+                {error && <p className="text-sm text-[var(--color-ember-orange)]">{error}</p>}
                 </div>
-                <div className="shrink-0 flex items-center justify-end gap-2 border-t border-[var(--color-stone)] bg-white px-5 py-4">
+                <div className="shrink-0 flex items-center justify-end gap-2 border-t border-[var(--color-stone)] bg-[var(--color-eggshell)] px-5 py-4">
                   <button
                     type="button"
                     onClick={() => setOpen(false)}

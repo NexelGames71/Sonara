@@ -39,7 +39,7 @@ export default function AdminUsersPage() {
       <p className="mt-1 text-sm text-[var(--color-smoke)]">
         Aggregated from usage and subscriptions (identity lives in Appwrite).
       </p>
-      {error && <p className="mt-3 text-sm text-red-700">{error}</p>}
+      {error && <p className="mt-3 text-sm text-[var(--color-ember-orange)]">{error}</p>}
       <div className="mt-6 overflow-x-auto rounded-[20px] border border-[var(--color-stone)]">
         <table className="w-full min-w-[560px] text-left text-sm">
           <thead className="bg-[var(--color-warm-taupe)] text-xs uppercase text-[var(--color-ash)]">

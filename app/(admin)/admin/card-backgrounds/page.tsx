@@ -107,7 +107,7 @@ export default function AdminCardBackgroundsPage() {
         </p>
       </div>
 
-      {error && <p className="mt-4 text-sm text-red-700">{error}</p>}
+      {error && <p className="mt-4 text-sm text-[var(--color-ember-orange)]">{error}</p>}
 
       <div className="mt-6 rounded-[20px] border border-[var(--color-stone)] bg-white p-4">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -224,7 +224,7 @@ export default function AdminCardBackgroundsPage() {
                   onClick={() => toggleActive(bg)}
                   className={`rounded-full px-2.5 py-1 text-xs ${
                     bg.active
-                      ? "bg-emerald-50 text-emerald-800"
+                      ? "bg-[rgba(27,175,122,0.10)] text-[#1baf7a]"
                       : "bg-[var(--color-warm-taupe)] text-[var(--color-smoke)]"
                   }`}
                 >

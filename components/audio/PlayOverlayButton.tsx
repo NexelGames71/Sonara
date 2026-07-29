@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { IonIcon } from "../IonIcon";
+
+const PREVIEW_PLAY_EVENT = "sonara-preview-play";
 
 /**
  * PlayOverlayButton — small circular play/pause overlay used inside voice
@@ -32,6 +34,7 @@ export function PlayOverlayButton({
   className?: string;
   onPlayStart?: () => void;
 }) {
+  const playerId = useId();
   const [playing, setPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -45,35 +48,43 @@ export function PlayOverlayButton({
   // Pause + reset on unmount so a card that scrolls out doesn't keep
   // playing in the background.
   useEffect(() => {
+    function pauseWhenAnotherPreviewStarts(event: Event) {
+      const detail = (event as CustomEvent<{ id?: string }>).detail;
+      if (detail?.id !== playerId) setPlaying(false);
+    }
+
+    window.addEventListener(PREVIEW_PLAY_EVENT, pauseWhenAnotherPreviewStarts);
     return () => {
+      window.removeEventListener(
+        PREVIEW_PLAY_EVENT,
+        pauseWhenAnotherPreviewStarts
+      );
       audioRef.current?.pause();
     };
-  }, []);
+  }, [playerId]);
 
   function handleClick(e: React.MouseEvent) {
     e.preventDefault();
     e.stopPropagation();
     setPlaying((p) => {
-      if (!p) onPlayStart?.();
+      if (!p) {
+        onPlayStart?.();
+        window.dispatchEvent(
+          new CustomEvent(PREVIEW_PLAY_EVENT, { detail: { id: playerId } })
+        );
+      }
       return !p;
     });
   }
 
   return (
     <>
-      <span
+      <button
+        type="button"
         onClick={handleClick}
-        role="button"
-        tabIndex={0}
         aria-label={
           playing ? `Pause ${name} preview` : `Play ${name} preview`
         }
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            handleClick(e as unknown as React.MouseEvent);
-          }
-        }}
         className={`absolute inset-0 flex items-center justify-center bg-black/0 text-white transition-all ${
           playing
             ? "bg-black/30"
@@ -88,7 +99,7 @@ export function PlayOverlayButton({
         >
           <IonIcon name={playing ? "pause" : "play"} size={iconSize} />
         </span>
-      </span>
+      </button>
       <audio
         ref={audioRef}
         src={src}

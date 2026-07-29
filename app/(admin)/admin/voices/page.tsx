@@ -211,7 +211,7 @@ export default function AdminVoicesPage() {
       </div>
 
       {error && (
-        <p className="mt-4 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">
+        <p className="mt-4 rounded-xl border border-[rgba(255,71,4,0.25)] bg-[rgba(255,71,4,0.08)] px-3 py-2 text-sm text-[var(--color-ember-orange)]">
           {error}
         </p>
       )}

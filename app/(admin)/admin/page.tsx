@@ -199,7 +199,7 @@ export default function AdminDashboardPage() {
   }
 
   if (error) {
-    return <p className="text-sm text-red-700">{error}</p>;
+    return <p className="text-sm text-[var(--color-ember-orange)]">{error}</p>;
   }
   if (!data) {
     return (
@@ -325,7 +325,7 @@ export default function AdminDashboardPage() {
           {(assistantError || voiceNotice || voicePhase !== "idle") && (
             <p
               className={`mt-3 text-xs ${
-                assistantError ? "text-red-700" : "text-[var(--color-smoke)]"
+                assistantError ? "text-[var(--color-ember-orange)]" : "text-[var(--color-smoke)]"
               }`}
             >
               {assistantError ||

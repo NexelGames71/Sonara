@@ -5,7 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FlagIcon } from "@/components/FlagIcon";
 import { IonIcon } from "@/components/IonIcon";
-import { fetchVoices, type Voice } from "@/lib/api";
+import { fetchVoices, previewUrl, type Voice } from "@/lib/api";
 import { flagForVoice, languageMeta } from "@/lib/voiceMeta";
 import { BackLink } from "@/components/voice-detail/BackLink";
 import { VoiceOrb } from "@/components/voice-detail/VoiceOrb";
@@ -96,7 +96,7 @@ export default function VoiceDetailPage({
 
           <div className="mt-5">
             <InlinePreviewPlayer
-              src={`/api/voices/${voice.id}/preview`}
+              src={previewUrl(voice.id)}
               disabled={!voice.has_preview}
             />
             {!voice.has_preview && (

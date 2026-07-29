@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   fetchVoices,
   fetchHighlights,
   fetchFavoriteVoiceIds,
+  previewUrl,
+  trackPageEvent,
   type Voice,
   type Highlight,
 } from "@/lib/api";
@@ -27,6 +29,7 @@ import { LibrarySkeleton } from "@/components/voices/LibrarySkeleton";
 import { ErrorBanner } from "@/components/voices/ErrorBanner";
 import { EmptyResults } from "@/components/voices/EmptyResults";
 import { FeaturedVoiceRow } from "@/components/FeaturedVoiceRow";
+import { AudioPlayerBar } from "@/components/audio/AudioPlayerBar";
 
 export default function VoicesLibraryPage() {
   const [voices, setVoices] = useState<Voice[]>([]);
@@ -41,6 +44,13 @@ export default function VoicesLibraryPage() {
   const [activeTags, setActiveTags] = useState<Set<string>>(new Set());
   const [sort, setSort] = useState<SortMode>("az");
   const [category, setCategory] = useState<CategoryId>("all");
+  const [previewVoiceId, setPreviewVoiceId] = useState<string | null>(null);
+  const [previewAudioUrl, setPreviewAudioUrl] = useState<string | null>(null);
+  const [previewLanguage, setPreviewLanguage] = useState("en");
+  const [previewPlaying, setPreviewPlaying] = useState(false);
+  const [previewCurrentTime, setPreviewCurrentTime] = useState(0);
+  const [previewDuration, setPreviewDuration] = useState(0);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -93,12 +103,42 @@ export default function VoicesLibraryPage() {
   }, [voices]);
 
   const categories = useMemo(() => availableCategories(voices), [voices]);
+  const selectedPreviewVoice = useMemo(
+    () => voices.find((v) => v.id === previewVoiceId) || null,
+    [previewVoiceId, voices]
+  );
+
+  const previewLanguageOptions = useMemo(
+    () =>
+      Array.from(new Set(voices.map((v) => v.language || "en"))).map((code) => {
+        const meta = languageMeta(code);
+        const firstVoice = voices.find((v) => (v.language || "en") === code);
+        return {
+          code,
+          label: meta.label,
+          country: meta.country,
+          voice: firstVoice?.name ?? "",
+        };
+      }),
+    [voices]
+  );
 
   useEffect(() => {
     if (category !== "all" && !categories.some((c) => c.id === category)) {
       setCategory("all");
     }
   }, [categories, category]);
+
+  useEffect(() => {
+    if (previewVoiceId && !voices.some((v) => v.id === previewVoiceId)) {
+      audioRef.current?.pause();
+      setPreviewVoiceId(null);
+      setPreviewAudioUrl(null);
+      setPreviewPlaying(false);
+      setPreviewCurrentTime(0);
+      setPreviewDuration(0);
+    }
+  }, [previewVoiceId, voices]);
 
   const categoryFiltered = useMemo(
     () => applyCategory(voices, category),
@@ -166,8 +206,48 @@ export default function VoicesLibraryPage() {
     });
   }
 
+  function playVoicePreview(voice: Voice) {
+    if (!voice.has_preview) return;
+    const sameVoice = previewVoiceId === voice.id;
+    if (sameVoice && previewPlaying) {
+      audioRef.current?.pause();
+      return;
+    }
+
+    if (!sameVoice) {
+      setPreviewCurrentTime(0);
+      setPreviewDuration(0);
+    }
+    setPreviewVoiceId(voice.id);
+    setPreviewAudioUrl(previewUrl(voice.id));
+    setPreviewLanguage(voice.language || "en");
+    trackPageEvent({
+      path: typeof window !== "undefined" ? window.location.pathname : "/voices",
+      event_type: "voice_preview",
+      voice_id: voice.id,
+    }).catch(() => {});
+
+    window.setTimeout(() => {
+      audioRef.current?.play().catch(() => setPreviewPlaying(false));
+    }, 80);
+  }
+
+  function handlePreviewLanguageChange(code: string) {
+    setPreviewLanguage(code);
+    const nextVoice = voices.find(
+      (v) => v.has_preview && (v.language || "en") === code
+    );
+    if (nextVoice) playVoicePreview(nextVoice);
+  }
+
+  function seekPreview(fraction: number) {
+    const audio = audioRef.current;
+    if (!audio || !audio.duration) return;
+    audio.currentTime = Math.max(0, Math.min(1, fraction)) * audio.duration;
+  }
+
   return (
-    <div className="mx-auto max-w-6xl">
+    <div className={`mx-auto max-w-6xl ${previewAudioUrl ? "pb-24" : ""}`}>
       <VoicesHeader
         countText={
           loading
@@ -181,7 +261,11 @@ export default function VoicesLibraryPage() {
           <h2 className="mb-3 font-display text-xl text-[var(--color-ink)]">
             Featured
           </h2>
-          <FeaturedVoiceRow voices={highlightVoices} />
+          <FeaturedVoiceRow
+            voices={highlightVoices}
+            previewingId={previewPlaying ? previewVoiceId : null}
+            onPreview={playVoicePreview}
+          />
         </section>
       )}
 
@@ -192,7 +276,12 @@ export default function VoicesLibraryPage() {
       />
 
       {!loading && !error && isFeatured && (
-        <FeaturedRow category={activeCategory} voices={categoryFiltered} />
+        <FeaturedRow
+          category={activeCategory}
+          voices={categoryFiltered}
+          previewingId={previewPlaying ? previewVoiceId : null}
+          onPreview={playVoicePreview}
+        />
       )}
 
       <LibraryFilterBar
@@ -227,6 +316,30 @@ export default function VoicesLibraryPage() {
           isFeaturedCategory={isFeatured}
           favoriteIds={favoriteIds}
           onFavoriteChange={handleFavoriteChange}
+          previewingId={previewPlaying ? previewVoiceId : null}
+          onPreview={playVoicePreview}
+        />
+      )}
+
+      {previewAudioUrl && selectedPreviewVoice && (
+        <AudioPlayerBar
+          audioRef={audioRef}
+          audioUrl={previewAudioUrl}
+          playing={previewPlaying}
+          currentTime={previewCurrentTime}
+          duration={previewDuration}
+          text={`${selectedPreviewVoice.name} preview`}
+          voiceName={selectedPreviewVoice.voice_type || "Sonara voice"}
+          downloadName={`${selectedPreviewVoice.id}_preview.mp3`}
+          language={previewLanguage}
+          onLanguageChange={handlePreviewLanguageChange}
+          languageOptions={previewLanguageOptions}
+          onSeek={seekPreview}
+          onPlay={() => setPreviewPlaying(true)}
+          onPause={() => setPreviewPlaying(false)}
+          onEnded={() => setPreviewPlaying(false)}
+          onTimeUpdate={setPreviewCurrentTime}
+          onLoadedMetadata={setPreviewDuration}
         />
       )}
     </div>

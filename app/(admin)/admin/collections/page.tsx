@@ -79,7 +79,7 @@ export default function AdminCollectionsPage() {
   return (
     <div>
       <h1 className="font-display text-3xl">Collections</h1>
-      {error && <p className="mt-3 text-sm text-red-700">{error}</p>}
+      {error && <p className="mt-3 text-sm text-[var(--color-ember-orange)]">{error}</p>}
       <form
         onSubmit={save}
         className="mt-6 space-y-2 rounded-[20px] border border-[var(--color-stone)] p-4"

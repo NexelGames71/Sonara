@@ -13,9 +13,13 @@ import type { Category } from "@/lib/voiceCategories";
 export function FeaturedRow({
   category,
   voices,
+  previewingId,
+  onPreview,
 }: {
   category: Category;
   voices: Voice[];
+  previewingId?: string | null;
+  onPreview?: (voice: Voice) => void;
 }) {
   if (voices.length === 0) return null;
   return (
@@ -33,7 +37,11 @@ export function FeaturedRow({
           · {voices.length} {voices.length === 1 ? "voice" : "voices"}
         </span>
       </div>
-      <FeaturedVoiceRow voices={voices} />
+      <FeaturedVoiceRow
+        voices={voices}
+        previewingId={previewingId}
+        onPreview={onPreview}
+      />
     </section>
   );
 }

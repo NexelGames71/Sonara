@@ -46,9 +46,9 @@ function senderLabel(item: AdminFeedback) {
 }
 
 function statusTone(status: string) {
-  if (status === "open") return "bg-blue-50 text-blue-700";
-  if (status === "reviewing") return "bg-amber-50 text-amber-800";
-  if (status === "resolved") return "bg-emerald-50 text-emerald-800";
+  if (status === "open") return "bg-[rgba(4,71,255,0.08)] text-[var(--color-violet-spark)]";
+  if (status === "reviewing") return "bg-[rgba(237,161,0,0.12)] text-[#b5851f]";
+  if (status === "resolved") return "bg-[rgba(27,175,122,0.10)] text-[#1baf7a]";
   return "bg-[var(--color-warm-taupe)] text-[var(--color-smoke)]";
 }
 
@@ -151,7 +151,7 @@ export default function AdminFeedbackPage() {
                 <IonIcon
                   name="search-outline"
                   size={18}
-                  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#5f6368]"
+                  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-smoke)]"
                 />
                 <input
                   value={query}
@@ -164,16 +164,16 @@ export default function AdminFeedbackPage() {
                   onClick={() => setSearchOptionsOpen((open) => !open)}
                   aria-label="Search filters"
                   aria-expanded={searchOptionsOpen}
-                  className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-[#5f6368] hover:bg-[#dfe7f3]"
+                  className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-[var(--color-smoke)] hover:bg-[#dfe7f3]"
                 >
                   <IonIcon name="options-outline" size={18} />
                 </button>
                 {searchOptionsOpen && (
                   <div className="absolute right-0 top-14 z-30 w-72 rounded-xl border border-[#dadce0] bg-white p-3 text-sm shadow-[0_4px_18px_rgba(60,64,67,0.22)]">
-                    <div className="text-xs font-semibold uppercase tracking-wide text-[#5f6368]">
+                    <div className="text-xs font-semibold uppercase tracking-wide text-[var(--color-smoke)]">
                       Search filters
                     </div>
-                    <label className="mt-3 block text-xs font-medium text-[#5f6368]">
+                    <label className="mt-3 block text-xs font-medium text-[var(--color-smoke)]">
                       Status
                       <select
                         value={status}
@@ -190,7 +190,7 @@ export default function AdminFeedbackPage() {
                         ))}
                       </select>
                     </label>
-                    <label className="mt-3 block text-xs font-medium text-[#5f6368]">
+                    <label className="mt-3 block text-xs font-medium text-[var(--color-smoke)]">
                       Category
                       <select
                         value={category}
@@ -217,7 +217,7 @@ export default function AdminFeedbackPage() {
                         setSelectedId(null);
                         setSearchOptionsOpen(false);
                       }}
-                      className="mt-3 h-9 rounded-full px-3 text-xs font-medium text-[#0b57d0] hover:bg-[#edf2fb]"
+                      className="mt-3 h-9 rounded-full px-3 text-xs font-medium text-[var(--color-violet-spark)] hover:bg-[#edf2fb]"
                     >
                       Clear filters
                     </button>
@@ -225,7 +225,7 @@ export default function AdminFeedbackPage() {
                 )}
               </div>
               {notice && (
-                <span className="hidden rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800 md:inline-flex">
+                <span className="hidden rounded-full bg-[rgba(27,175,122,0.10)] px-3 py-1 text-xs font-medium text-[#1baf7a] md:inline-flex">
                   {notice}
                 </span>
               )}
@@ -259,10 +259,10 @@ export default function AdminFeedbackPage() {
             ) : (
               <>
                 <div className="flex h-12 items-center justify-between border-t border-[#edf0f4] px-4">
-                  <div className="flex items-center gap-1 text-[#5f6368]">
+                  <div className="flex items-center gap-1 text-[var(--color-smoke)]">
                     <ToolbarButton icon="refresh-outline" label="Refresh" onClick={() => load()} />
                   </div>
-                  <div className="text-xs text-[#5f6368]">
+                  <div className="text-xs text-[var(--color-smoke)]">
                     {loading ? "Loading..." : `${filtered.length} of ${items.length}`}
                   </div>
                 </div>
@@ -280,13 +280,13 @@ export default function AdminFeedbackPage() {
                           setCategory(tab.id);
                         }}
                         className={`relative flex h-14 items-center gap-3 px-5 text-left text-sm font-medium ${
-                          active ? "text-[#0b57d0]" : "text-[#5f6368] hover:bg-[#f5f8fd]"
+                          active ? "text-[var(--color-violet-spark)]" : "text-[var(--color-smoke)] hover:bg-[#f5f8fd]"
                         }`}
                       >
                         <IonIcon name={tab.icon} size={17} />
                         <span>{tab.label}</span>
                         {count > 0 && (
-                          <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${active ? "bg-[#0b57d0] text-white" : "bg-[#e8f0fe] text-[#0b57d0]"}`}>
+                          <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${active ? "bg-[#0b57d0] text-white" : "bg-[#e8f0fe] text-[var(--color-violet-spark)]"}`}>
                             {count}
                           </span>
                         )}
@@ -300,7 +300,7 @@ export default function AdminFeedbackPage() {
           </div>
 
           {error && (
-            <div className="border-b border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <div className="border-b border-[rgba(255,71,4,0.18)] bg-[rgba(255,71,4,0.08)] px-4 py-3 text-sm text-[var(--color-ember-orange)]">
               {error}
             </div>
           )}
@@ -319,7 +319,7 @@ export default function AdminFeedbackPage() {
                 />
               ))}
               {!loading && filtered.length === 0 && (
-                <div className="px-6 py-16 text-center text-sm text-[#5f6368]">
+                <div className="px-6 py-16 text-center text-sm text-[var(--color-smoke)]">
                   No feedback matches this view.
                 </div>
               )}
@@ -375,7 +375,7 @@ function FeedbackRail({
       <button
         type="button"
         onClick={onCompose}
-        className="mb-4 inline-flex h-14 items-center gap-3 rounded-2xl bg-[#c2e7ff] px-5 text-sm font-medium text-[#001d35] shadow-sm transition hover:shadow-md"
+        className="mb-4 inline-flex h-14 items-center gap-3 rounded-2xl bg-[#c2e7ff] px-5 text-sm font-medium text-[var(--color-ink)] shadow-sm transition hover:shadow-md"
       >
         <IonIcon name="pencil-outline" size={19} />
         Compose
@@ -390,7 +390,7 @@ function FeedbackRail({
               type="button"
               onClick={() => onStatus(item.id)}
               className={`flex h-9 w-full items-center gap-3 rounded-r-full px-4 text-left text-sm ${
-                active ? "bg-[#d3e3fd] font-semibold text-[#001d35]" : "text-[#3c4043] hover:bg-[#edf2fb]"
+                active ? "bg-[#d3e3fd] font-semibold text-[var(--color-ink)]" : "text-[var(--color-graphite)] hover:bg-[#edf2fb]"
               }`}
             >
               <IonIcon name={item.icon} size={18} />
@@ -404,18 +404,18 @@ function FeedbackRail({
       </nav>
 
       <div className="mt-8 px-4">
-        <div className="flex items-center justify-between text-sm font-medium text-[#3c4043]">
+        <div className="flex items-center justify-between text-sm font-medium text-[var(--color-graphite)]">
           <span>Labels</span>
           <IonIcon name="add-outline" size={16} />
         </div>
-        <div className="mt-3 space-y-2 text-sm text-[#3c4043]">
+        <div className="mt-3 space-y-2 text-sm text-[var(--color-graphite)]">
           {CATEGORY_OPTIONS.map((item) => (
             <button
               key={item}
               type="button"
               onClick={() => onCategory(category === item ? "all" : item)}
               className={`flex h-8 w-full items-center gap-3 rounded-r-full px-0 text-left ${
-                category === item ? "font-semibold text-[#0b57d0]" : "hover:text-[#0b57d0]"
+                category === item ? "font-semibold text-[var(--color-violet-spark)]" : "hover:text-[var(--color-violet-spark)]"
               }`}
             >
               <IonIcon name="folder-outline" size={16} />
@@ -467,13 +467,13 @@ function MessageToolbar({
 }) {
   return (
     <div className="flex h-12 items-center justify-between border-t border-[#edf0f4] px-4">
-      <div className="flex items-center gap-1 text-[#5f6368]">
+      <div className="flex items-center gap-1 text-[var(--color-smoke)]">
         <ToolbarButton icon="arrow-back-outline" label="Back to inbox" onClick={onBack} />
         <span className="mx-2 h-5 w-px bg-[#e0e6ef]" />
         <ToolbarButton icon="archive-outline" label="Close feedback" onClick={onClose} />
         <ToolbarButton icon="trash-outline" label="Delete feedback" onClick={onDelete} />
       </div>
-      <div className="flex items-center gap-2 text-xs text-[#5f6368]">
+      <div className="flex items-center gap-2 text-xs text-[var(--color-smoke)]">
         <span>{positionLabel}</span>
         <ToolbarButton icon="refresh-outline" label="Refresh" onClick={onRefresh} />
       </div>
@@ -503,18 +503,18 @@ function FeedbackRow({
       <IonIcon
         name={item.author_role === "admin" ? "send-outline" : "star-outline"}
         size={17}
-        className={item.author_role === "admin" ? "text-[#5f6368]" : "text-[#c0c4c8]"}
+        className={item.author_role === "admin" ? "text-[var(--color-smoke)]" : "text-[var(--color-ash)]"}
       />
-      <span className={`truncate ${unreadTone ? "font-semibold text-[#202124]" : "text-[#3c4043]"}`}>
+      <span className={`truncate ${unreadTone ? "font-semibold text-[var(--color-ink)]" : "text-[var(--color-graphite)]"}`}>
         {senderLabel(item)}
       </span>
-      <span className="min-w-0 truncate text-[#3c4043]">
-        <span className={unreadTone ? "font-semibold text-[#202124]" : ""}>
+      <span className="min-w-0 truncate text-[var(--color-graphite)]">
+        <span className={unreadTone ? "font-semibold text-[var(--color-ink)]" : ""}>
           {item.subject}
         </span>
-        <span className="text-[#5f6368]"> - {item.message}</span>
+        <span className="text-[var(--color-smoke)]"> - {item.message}</span>
       </span>
-      <span className={`justify-self-end text-xs ${unreadTone ? "font-semibold text-[#202124]" : "text-[#5f6368]"}`}>
+      <span className={`justify-self-end text-xs ${unreadTone ? "font-semibold text-[var(--color-ink)]" : "text-[var(--color-smoke)]"}`}>
         {dateLabel(item.created_at)}
       </span>
     </button>
@@ -559,8 +559,8 @@ function FeedbackReader({
     <section className="mx-auto w-full max-w-6xl px-5 py-8 md:px-10 2xl:max-w-7xl">
       <div className="flex items-start justify-between gap-3 border-b border-[#e8eaed] pb-4">
         <div className="min-w-0">
-          <h2 className="text-xl font-medium leading-tight text-[#202124]">{item.subject}</h2>
-          <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-[#5f6368]">
+          <h2 className="text-xl font-medium leading-tight text-[var(--color-ink)]">{item.subject}</h2>
+          <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-[var(--color-smoke)]">
             <span>{senderLabel(item)}</span>
             <span>{dateLabel(item.created_at)} at {timeLabel(item.created_at)}</span>
           </div>
@@ -571,13 +571,13 @@ function FeedbackReader({
       </div>
 
       <div className="mt-5 flex gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#d3e3fd] to-[#c2e7ff] text-sm font-semibold text-[#001d35]">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#d3e3fd] to-[#c2e7ff] text-sm font-semibold text-[var(--color-ink)]">
           {senderLabel(item).charAt(0).toUpperCase()}
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-sm font-semibold text-[#202124]">{senderLabel(item)}</span>
-            <span className="rounded-full bg-[#edf2fb] px-2 py-0.5 text-[10px] font-semibold uppercase text-[#5f6368]">
+            <span className="text-sm font-semibold text-[var(--color-ink)]">{senderLabel(item)}</span>
+            <span className="rounded-full bg-[#edf2fb] px-2 py-0.5 text-[10px] font-semibold uppercase text-[var(--color-smoke)]">
               {item.category}
             </span>
             {item.author_role === "admin" && (
@@ -586,7 +586,7 @@ function FeedbackReader({
               </span>
             )}
           </div>
-          <p className="mt-4 whitespace-pre-wrap text-sm leading-6 text-[#202124]">
+          <p className="mt-4 whitespace-pre-wrap text-sm leading-6 text-[var(--color-ink)]">
             {item.message}
           </p>
         </div>
@@ -598,11 +598,11 @@ function FeedbackReader({
             S
           </div>
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2 text-sm font-semibold text-[#202124]">
+            <div className="flex items-center gap-2 text-sm font-semibold text-[var(--color-ink)]">
               Sonara reply
-              <IonIcon name="return-up-forward-outline" size={15} className="text-[#5f6368]" />
+              <IonIcon name="return-up-forward-outline" size={15} className="text-[var(--color-smoke)]" />
             </div>
-            <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-[#3c4043]">
+            <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-[var(--color-graphite)]">
               {item.admin_response}
             </p>
           </div>
@@ -611,7 +611,7 @@ function FeedbackReader({
 
       <div className="mt-8 border-t border-[#e8eaed] pt-6">
         <div className="flex flex-wrap items-end gap-3">
-          <label className="w-40 text-xs font-medium text-[#5f6368]">
+          <label className="w-40 text-xs font-medium text-[var(--color-smoke)]">
             Status
             <select
               value={status}
@@ -635,7 +635,7 @@ function FeedbackReader({
             {saving ? "Saving..." : "Send reply"}
           </button>
         </div>
-        <label className="mt-4 block text-xs font-medium text-[#5f6368]">
+        <label className="mt-4 block text-xs font-medium text-[var(--color-smoke)]">
           Reply
           <textarea
             value={response}
@@ -645,7 +645,7 @@ function FeedbackReader({
             placeholder="Reply to the user. Saving a new reply sends an in-app notification."
           />
         </label>
-        {error && <p className="mt-3 text-sm text-red-700">{error}</p>}
+        {error && <p className="mt-3 text-sm text-[var(--color-ember-orange)]">{error}</p>}
       </div>
     </section>
   );
@@ -689,7 +689,7 @@ function ComposeModal({
   return (
     <div className="fixed inset-0 z-[80] bg-black/10">
       <section className="absolute bottom-6 right-6 w-[min(560px,calc(100vw-2rem))] overflow-hidden rounded-t-2xl rounded-b-lg bg-white shadow-[0_8px_30px_rgba(60,64,67,0.35)]">
-        <div className="flex h-10 items-center justify-between bg-[#f2f6fc] px-4 text-sm font-medium text-[#202124]">
+        <div className="flex h-10 items-center justify-between bg-[#f2f6fc] px-4 text-sm font-medium text-[var(--color-ink)]">
           <span>New admin feedback</span>
           <button type="button" onClick={onClose} aria-label="Close compose" className="rounded-full p-1 hover:bg-[#dfe5ef]">
             <IonIcon name="close-outline" size={18} />
@@ -738,7 +738,7 @@ function ComposeModal({
             className="mt-3 w-full resize-none px-1 py-2 text-sm outline-none"
             placeholder="Message"
           />
-          {error && <p className="mt-2 text-sm text-red-700">{error}</p>}
+          {error && <p className="mt-2 text-sm text-[var(--color-ember-orange)]">{error}</p>}
           <button
             type="submit"
             disabled={saving}

@@ -139,12 +139,13 @@ export function StudioNav({ onToggleSidebar, sidebarOpen }: Props) {
             <span>Home</span>
           </Link>
           <NotificationsBell />
-          <button
-            aria-label="Help"
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-[var(--color-smoke)] transition-colors hover:bg-[var(--color-warm-taupe)] hover:text-[var(--color-ink)]"
+          <Link
+            href="/docs"
+            className="hidden h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-[var(--color-graphite)] transition-colors hover:bg-[var(--color-warm-taupe)] hover:text-[var(--color-ink)] sm:inline-flex"
           >
-            <IonIcon name="help-circle-outline" size={20} />
-          </button>
+            <IonIcon name="book-outline" size={15} />
+            <span>Docs</span>
+          </Link>
 
           {/* User menu */}
           <div className="relative ml-1" ref={ref}>
@@ -168,10 +169,10 @@ export function StudioNav({ onToggleSidebar, sidebarOpen }: Props) {
             {menuOpen && (
               <div
                 role="menu"
-                className="absolute right-0 z-40 mt-2 w-[320px] overflow-hidden rounded-2xl border border-[var(--color-line)] bg-white shadow-[0_18px_50px_rgba(0,0,0,0.16)]"
+                className="absolute right-0 z-40 mt-2 w-[320px] overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-eggshell)] shadow-[var(--shadow-lift)]"
               >
                 <div className="border-b border-[var(--color-line)] bg-[var(--color-cream)] p-3">
-                  <div className="rounded-xl border border-[var(--color-line)] bg-white p-3">
+                  <div className="rounded-xl border border-[var(--color-line)] bg-[var(--color-warm-taupe)] p-3">
                     <div className="mb-2 flex items-center justify-between gap-3">
                       <div className="flex items-center gap-2">
                         <span className="h-2.5 w-2.5 rounded-full border border-[var(--color-ink)]" />
@@ -225,7 +226,7 @@ export function StudioNav({ onToggleSidebar, sidebarOpen }: Props) {
                     )}
                   </div>
 
-                  <div className="mt-2 rounded-xl border border-[var(--color-line)] bg-white p-3">
+                  <div className="mt-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-warm-taupe)] p-3">
                     <div className="text-[11px] uppercase tracking-[0.12em] text-[var(--color-ink-muted)]">
                       Current workspace
                     </div>
@@ -298,11 +299,16 @@ export function StudioNav({ onToggleSidebar, sidebarOpen }: Props) {
                 <div className="border-b border-[var(--color-line)] py-2">
                   <MenuLink
                     href="/docs"
-                    icon="book-outline"
-                    label="Docs and resources"
+                    icon="help-circle-outline"
+                    label="Help and docs"
                     onSelect={() => setMenuOpen(false)}
                   />
-                  <MenuButton icon="shield-checkmark-outline" label="Privacy and terms" />
+                  <MenuLink
+                    href="/legal/terms"
+                    icon="shield-checkmark-outline"
+                    label="Privacy and terms"
+                    onSelect={() => setMenuOpen(false)}
+                  />
                 </div>
 
                 <button

@@ -77,7 +77,7 @@ function Bar({
     <div className="h-2 rounded-full bg-[var(--color-stone)]">
       <div
         className={`h-2 rounded-full ${
-          tone === "danger" ? "bg-red-500" : "bg-[var(--color-ink)]"
+          tone === "danger" ? "bg-[#e34948]" : "bg-[var(--color-ink)]"
         }`}
         style={{ width: `${width}%` }}
       />
@@ -194,15 +194,15 @@ export default function AdminAnalyticsPage() {
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-[var(--color-smoke)]">
-        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 font-medium text-emerald-800">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+        <span className="inline-flex items-center gap-1 rounded-full bg-[rgba(27,175,122,0.10)] px-2.5 py-1 font-medium text-[#1baf7a]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#1baf7a]" />
           Live
         </span>
         <span>Updates every {REFRESH_INTERVAL_MS / 1000}s while this tab is open.</span>
         {lastUpdated && <span>Last updated {lastUpdated.toLocaleTimeString()}.</span>}
       </div>
 
-      {error && <p className="mt-4 text-sm text-red-700">{error}</p>}
+      {error && <p className="mt-4 text-sm text-[var(--color-ember-orange)]">{error}</p>}
       {loading && (
         <p className="mt-4 text-sm text-[var(--color-smoke)]">
           Loading analytics...
@@ -502,7 +502,7 @@ function Badge({ label, danger = false }: { label: string; danger?: boolean }) {
     <span
       className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
         danger
-          ? "bg-red-50 text-red-700"
+          ? "bg-[rgba(255,71,4,0.08)] text-[var(--color-ember-orange)]"
           : "bg-[var(--color-warm-taupe)] text-[var(--color-smoke)]"
       }`}
     >

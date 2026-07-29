@@ -40,8 +40,8 @@ export default function AdminSettingsPage() {
       <p className="mt-1 text-sm text-[var(--color-smoke)]">
         Soft platform defaults. Polar product IDs live under Plans.
       </p>
-      {error && <p className="mt-3 text-sm text-red-700">{error}</p>}
-      {saved && <p className="mt-3 text-sm text-emerald-800">Saved.</p>}
+      {error && <p className="mt-3 text-sm text-[var(--color-ember-orange)]">{error}</p>}
+      {saved && <p className="mt-3 text-sm text-[#1baf7a]">Saved.</p>}
 
       <div className="mt-6 max-w-md space-y-3 rounded-[20px] border border-[var(--color-stone)] p-5">
         <label className="block text-xs text-[var(--color-smoke)]">

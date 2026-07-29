@@ -693,6 +693,44 @@ export async function adminSaveTtsConfig(config: Record<string, unknown>) {
   });
 }
 
+// --- Legal documents -------------------------------------------------------
+export type AdminLegalSummary = {
+  id: string;
+  slug: string;
+  title: string;
+  sort_order: number;
+  published: boolean;
+  updated_at: string | null;
+};
+export type AdminLegal = AdminLegalSummary & { body_md: string };
+
+export async function adminListLegal(): Promise<{ docs: AdminLegalSummary[] }> {
+  return adminFetch("/api/admin/legal");
+}
+export async function adminGetLegal(id: string): Promise<AdminLegal> {
+  return adminFetch(`/api/admin/legal/${id}`);
+}
+export async function adminSaveLegal(
+  body: Record<string, unknown>,
+  id?: string
+): Promise<AdminLegal> {
+  if (id) {
+    return adminFetch(`/api/admin/legal/${id}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+  }
+  return adminFetch("/api/admin/legal", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+}
+export async function adminDeleteLegal(id: string) {
+  return adminFetch(`/api/admin/legal/${id}`, { method: "DELETE" });
+}
+
 export async function adminDeleteModel(id: string) {
   return adminFetch(`/api/admin/models/${id}`, { method: "DELETE" });
 }

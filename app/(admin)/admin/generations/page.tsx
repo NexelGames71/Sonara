@@ -32,7 +32,7 @@ export default function AdminGenerationsPage() {
   return (
     <div>
       <h1 className="font-display text-3xl">Generations</h1>
-      {error && <p className="mt-3 text-sm text-red-700">{error}</p>}
+      {error && <p className="mt-3 text-sm text-[var(--color-ember-orange)]">{error}</p>}
       <div className="mt-6 overflow-x-auto rounded-[20px] border border-[var(--color-stone)]">
         <table className="w-full min-w-[720px] text-left text-sm">
           <thead className="bg-[var(--color-warm-taupe)] text-xs uppercase text-[var(--color-ash)]">

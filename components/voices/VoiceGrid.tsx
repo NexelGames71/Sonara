@@ -13,12 +13,16 @@ export function VoiceGrid({
   isFeaturedCategory,
   favoriteIds,
   onFavoriteChange,
+  previewingId,
+  onPreview,
 }: {
   voices: Voice[];
   categoryLabel: string;
   isFeaturedCategory: boolean;
   favoriteIds?: Set<string>;
   onFavoriteChange?: (voiceId: string, favorite: boolean) => void;
+  previewingId?: string | null;
+  onPreview?: (voice: Voice) => void;
 }) {
   if (voices.length === 0) return null;
   return (
@@ -47,6 +51,8 @@ export function VoiceGrid({
             voice={v}
             favorite={favoriteIds?.has(v.id) ?? false}
             onFavoriteChange={onFavoriteChange}
+            previewing={previewingId === v.id}
+            onPreview={onPreview}
           />
         ))}
       </div>
