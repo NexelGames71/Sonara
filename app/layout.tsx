@@ -8,6 +8,11 @@ export const metadata: Metadata = {
   title: "Sonara — Text to Speech, beautifully",
   description:
     "Sonara turns text into natural, expressive speech. Studio-grade voices for narration, assistants, and storytelling.",
+  icons: {
+    icon: [{ url: "/sonara-icon.png", type: "image/png", sizes: "1254x1254" }],
+    shortcut: [{ url: "/sonara-icon.png", type: "image/png", sizes: "1254x1254" }],
+    apple: [{ url: "/sonara-icon.png", type: "image/png", sizes: "1254x1254" }],
+  },
 };
 
 export default function RootLayout({
