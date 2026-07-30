@@ -188,11 +188,34 @@ export async function syncWorkspaces(): Promise<WorkspaceDTO[]> {
   return data.workspaces as WorkspaceDTO[];
 }
 
+// Public catalog data changes rarely; let the browser/CDN honor the API's
+// Cache-Control headers instead of forcing a network round trip every time
+// (was `cache: "no-store"`, which defeated caching). See docs/PERFORMANCE.md.
 export async function fetchVoices(): Promise<Voice[]> {
-  const res = await fetch(`${API_BASE}/api/voices`, { cache: "no-store" });
+  const res = await fetch(`${API_BASE}/api/voices`);
   if (!res.ok) throw new Error(`Voices request failed (${res.status})`);
   const data = await res.json();
   return data.voices as Voice[];
+}
+
+/**
+ * One round trip for all public catalog data the app needs on load
+ * (voices + models + templates + categories + tts_config). Backed by
+ * GET /api/bootstrap, which is edge-cacheable. Prefer this over firing the
+ * individual catalog fetchers separately.
+ */
+export type Bootstrap = {
+  voices: Voice[];
+  models: { id: string; label: string; description: string; is_default: boolean }[];
+  templates: ScriptTemplate[];
+  categories: Category[];
+  tts_config: Record<string, unknown>;
+};
+
+export async function fetchBootstrap(): Promise<Bootstrap> {
+  const res = await fetch(`${API_BASE}/api/bootstrap`);
+  if (!res.ok) throw new Error(`Bootstrap request failed (${res.status})`);
+  return res.json();
 }
 
 export async function fetchFavoriteVoiceIds(): Promise<string[]> {
@@ -560,21 +583,21 @@ export type CreateApiKeyOptions = {
 };
 
 export async function fetchCategories(): Promise<Category[]> {
-  const res = await fetch(`${API_BASE}/api/categories`, { cache: "no-store" });
+  const res = await fetch(`${API_BASE}/api/categories`);
   if (!res.ok) throw new Error(`Categories request failed (${res.status})`);
   const data = await res.json();
   return data.categories as Category[];
 }
 
 export async function fetchHighlights(): Promise<Highlight[]> {
-  const res = await fetch(`${API_BASE}/api/highlights`, { cache: "no-store" });
+  const res = await fetch(`${API_BASE}/api/highlights`);
   if (!res.ok) throw new Error(`Highlights request failed (${res.status})`);
   const data = await res.json();
   return data.highlights as Highlight[];
 }
 
 export async function fetchTemplates(): Promise<ScriptTemplate[]> {
-  const res = await fetch(`${API_BASE}/api/templates`, { cache: "no-store" });
+  const res = await fetch(`${API_BASE}/api/templates`);
   if (!res.ok) throw new Error(`Templates request failed (${res.status})`);
   const data = await res.json();
   return data.templates as ScriptTemplate[];

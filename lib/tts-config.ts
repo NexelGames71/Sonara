@@ -56,7 +56,7 @@ export const DEFAULT_TTS_CONFIG: TtsConfig = {
 
 export async function fetchTtsConfig(): Promise<TtsConfig> {
   try {
-    const res = await fetch(`${API_BASE}/api/tts-config`, { cache: "no-store" });
+    const res = await fetch(`${API_BASE}/api/tts-config`);
     if (!res.ok) return DEFAULT_TTS_CONFIG;
     const data = await res.json();
     return { ...DEFAULT_TTS_CONFIG, ...data };

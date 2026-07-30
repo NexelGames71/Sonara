@@ -25,11 +25,10 @@ function backendCandidates() {
   return Array.from(
     new Set(
       [
-        process.env.SONARA_API_PROXY_URL,
-        "http://api.sonara.trynexa-ai.com",
-        process.env.SONARA_API_URL,
-        process.env.SONARA_API_BASE,
         process.env.SONARA_API_FALLBACK_URL,
+        process.env.SONARA_API_URL,
+        process.env.SONARA_API_PROXY_URL,
+        process.env.SONARA_API_BASE,
         "http://localhost:8003",
       ]
         .filter(Boolean)
@@ -63,8 +62,11 @@ function responseHeaders(res: Response) {
 
 async function proxy(req: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
   const { path } = await params;
-  const apiPath = `/api/${path.join("/")}${req.nextUrl.search}`;
-  const headers = forwardedHeaders(req);
+  const joinedPath = path.join("/");
+  const apiPath =
+    joinedPath.startsWith("api/") || joinedPath.startsWith("v1/")
+      ? `/${joinedPath}${req.nextUrl.search}`
+      : `/api/${joinedPath}${req.nextUrl.search}`;
   const body =
     req.method === "GET" || req.method === "HEAD"
       ? undefined
@@ -73,6 +75,7 @@ async function proxy(req: NextRequest, { params }: { params: Promise<{ path: str
   let lastError = "Sonara API proxy failed";
   for (const baseUrl of backendCandidates()) {
     try {
+      const headers = forwardedHeaders(req);
       const res = await fetch(`${baseUrl}${apiPath}`, {
         method: req.method,
         headers,
