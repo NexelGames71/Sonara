@@ -56,7 +56,9 @@ function responseHeaders(res: Response) {
       headers.set(key, value);
     }
   });
-  headers.set("Cache-Control", "no-store");
+  if (!headers.has("cache-control")) {
+    headers.set("Cache-Control", "no-store");
+  }
   return headers;
 }
 

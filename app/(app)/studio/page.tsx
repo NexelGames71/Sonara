@@ -145,24 +145,27 @@ function StudioPageInner() {
         const voiceMap = new Map(
           (await fetchVoices().catch(() => [] as Voice[])).map((v) => [v.id, v.name])
         );
-        const items: RecentItem[] = [];
-        for (const g of gens) {
-          if (g.status !== "completed") continue;
-          try {
-            const blob = await fetchGenerationAudio(g.id);
-            const url = URL.createObjectURL(blob);
-            items.push({
-              id: g.id,
-              text: g.text,
-              voice: voiceMap.get(g.voice_id) || g.voice_id,
-              url,
-              backgroundUrl: cardBackgroundImageUrl(g.card_background_id) || undefined,
-              ts: Date.parse(g.created_at) || Date.now(),
-            });
-          } catch {
-            // Skip missing audio files
-          }
-        }
+        const completedGens = gens.filter((g) => g.status === "completed");
+        const items = (
+          await Promise.all(
+            completedGens.map(async (g) => {
+              try {
+                const blob = await fetchGenerationAudio(g.id);
+                const url = URL.createObjectURL(blob);
+                return {
+                  id: g.id,
+                  text: g.text,
+                  voice: voiceMap.get(g.voice_id) || g.voice_id,
+                  url,
+                  backgroundUrl: cardBackgroundImageUrl(g.card_background_id) || undefined,
+                  ts: Date.parse(g.created_at) || Date.now(),
+                } as RecentItem;
+              } catch {
+                return null;
+              }
+            })
+          )
+        ).filter((item): item is RecentItem => item !== null);
         if (active && items.length) {
           setRecent((prev) => {
             // Prefer server history; keep any fresher local blobs at front

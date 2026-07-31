@@ -20,7 +20,7 @@ function sonaraApiUrls() {
   const primary = normalizeUrl(
     process.env.SONARA_API_URL ||
       process.env.SONARA_API_BASE ||
-      "https://api.sonara.trynexa-ai.com"
+      "https://sonara-api.trynexa-ai.com"
   );
   const fallback = process.env.SONARA_API_FALLBACK_URL
     ? normalizeUrl(process.env.SONARA_API_FALLBACK_URL)

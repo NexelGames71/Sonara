@@ -191,19 +191,25 @@ export async function syncWorkspaces(): Promise<WorkspaceDTO[]> {
 // Public catalog data changes rarely; let the browser/CDN honor the API's
 // Cache-Control headers instead of forcing a network round trip every time
 // (was `cache: "no-store"`, which defeated caching). See docs/PERFORMANCE.md.
+let voicesCachePromise: Promise<Voice[]> | null = null;
+let bootstrapCachePromise: Promise<Bootstrap> | null = null;
+
 export async function fetchVoices(): Promise<Voice[]> {
-  const res = await fetch(`${API_BASE}/api/voices`);
-  if (!res.ok) throw new Error(`Voices request failed (${res.status})`);
-  const data = await res.json();
-  return data.voices as Voice[];
+  if (!voicesCachePromise) {
+    voicesCachePromise = fetch(`${API_BASE}/api/voices`)
+      .then(async (res) => {
+        if (!res.ok) throw new Error(`Voices request failed (${res.status})`);
+        const data = await res.json();
+        return data.voices as Voice[];
+      })
+      .catch((err) => {
+        voicesCachePromise = null;
+        throw err;
+      });
+  }
+  return voicesCachePromise;
 }
 
-/**
- * One round trip for all public catalog data the app needs on load
- * (voices + models + templates + categories + tts_config). Backed by
- * GET /api/bootstrap, which is edge-cacheable. Prefer this over firing the
- * individual catalog fetchers separately.
- */
 export type Bootstrap = {
   voices: Voice[];
   models: { id: string; label: string; description: string; is_default: boolean }[];
@@ -213,9 +219,18 @@ export type Bootstrap = {
 };
 
 export async function fetchBootstrap(): Promise<Bootstrap> {
-  const res = await fetch(`${API_BASE}/api/bootstrap`);
-  if (!res.ok) throw new Error(`Bootstrap request failed (${res.status})`);
-  return res.json();
+  if (!bootstrapCachePromise) {
+    bootstrapCachePromise = fetch(`${API_BASE}/api/bootstrap`)
+      .then(async (res) => {
+        if (!res.ok) throw new Error(`Bootstrap request failed (${res.status})`);
+        return res.json();
+      })
+      .catch((err) => {
+        bootstrapCachePromise = null;
+        throw err;
+      });
+  }
+  return bootstrapCachePromise;
 }
 
 export async function fetchFavoriteVoiceIds(): Promise<string[]> {
