@@ -68,7 +68,10 @@ export async function updateName(name: string): Promise<AuthUser> {
   return account.updateName(name.trim());
 }
 
+let cachedJwt: { token: string; expiresAt: number } | null = null;
+
 export async function signOut(): Promise<void> {
+  cachedJwt = null;
   await account.deleteSession("current");
 }
 
