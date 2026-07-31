@@ -88,6 +88,11 @@ export async function getCurrentUser(): Promise<AuthUser | null> {
  * Returns null when there is no session.
  */
 export async function getApiJwt(): Promise<string | null> {
+  const now = Date.now();
+  if (cachedJwt && cachedJwt.expiresAt > now) {
+    return cachedJwt.token;
+  }
+
   try {
     const result = await account.createJWT({ duration: 3600 });
     const token =
@@ -100,6 +105,9 @@ export async function getApiJwt(): Promise<string | null> {
       console.error("Appwrite createJWT returned unexpected payload", result);
       return null;
     }
+    // Cache the token for 5 minutes to prevent redundant Appwrite network round-trips
+    // and enable backend JWT cache hits.
+    cachedJwt = { token, expiresAt: now + 5 * 60 * 1000 };
     return token;
   } catch (err) {
     console.error("Appwrite createJWT failed", err);
