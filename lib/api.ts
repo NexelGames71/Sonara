@@ -403,7 +403,14 @@ export async function topupCheckout(
   return (await res.json()).url as string;
 }
 
-export async function fetchBillingStatus(): Promise<BillingStatus> {
+// Several components fetch billing on mount (sidebar, studio, settings, …). The
+// call is a slow one, so de-dupe concurrent/rapid fetches: share one in-flight
+// request and briefly cache the result instead of hitting the API 5-6x per load.
+let _billingInFlight: Promise<BillingStatus> | null = null;
+let _billingCache: { at: number; value: BillingStatus } | null = null;
+const BILLING_TTL_MS = 5000;
+
+async function _fetchBillingStatus(): Promise<BillingStatus> {
   const res = await fetch(`${API_BASE}/api/me/billing`, {
     cache: "no-store",
     headers: await authHeaders(),
@@ -413,6 +420,23 @@ export async function fetchBillingStatus(): Promise<BillingStatus> {
     throw new Error(`Billing status failed (${res.status}): ${msg}`);
   }
   return res.json();
+}
+
+export async function fetchBillingStatus(): Promise<BillingStatus> {
+  const now = Date.now();
+  if (_billingCache && now - _billingCache.at < BILLING_TTL_MS) {
+    return _billingCache.value;
+  }
+  if (_billingInFlight) return _billingInFlight;
+  _billingInFlight = _fetchBillingStatus()
+    .then((value) => {
+      _billingCache = { at: Date.now(), value };
+      return value;
+    })
+    .finally(() => {
+      _billingInFlight = null;
+    });
+  return _billingInFlight;
 }
 
 export async function syncBillingStatus(): Promise<{

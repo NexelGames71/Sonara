@@ -194,6 +194,21 @@ async function meUsage(req: Request): Promise<Response> {
   });
 }
 
+async function meFavorites(req: Request): Promise<Response> {
+  const userId = await verifyJwt(req);
+  const wsId = await resolveWorkspaceId(req, userId);
+  const { rows } = await pool().query(
+    `SELECT voice_id, created_at FROM voice_favorites
+      WHERE workspace_id = $1 AND user_id = $2
+      ORDER BY created_at DESC`,
+    [wsId, userId],
+  );
+  return json({
+    voice_ids: rows.map((r) => r.voice_id),
+    favorites: rows.map((r) => ({ voice_id: r.voice_id, created_at: isoUtc(r.created_at) })),
+  });
+}
+
 // --- Router ----------------------------------------------------------------
 // Returns a Response for a supported GET read, or null to fall through to the
 // tunnel proxy. Any unexpected error also falls through (degrade, don't break).
@@ -204,6 +219,7 @@ export async function handleDirectRead(req: Request, path: string[]): Promise<Re
   const handlers: Record<string, (r: Request) => Promise<Response>> = {
     "api/me/generations": meGenerations,
     "api/me/usage": meUsage,
+    "api/me/favorites": meFavorites,
   };
   const handler = handlers[route];
   if (!handler) return null;

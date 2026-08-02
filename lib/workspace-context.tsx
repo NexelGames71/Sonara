@@ -103,28 +103,34 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       setLoading(false);
       return;
     }
-    setLoading(true);
+    // Render immediately with the personal workspace so the shell is NOT blocked
+    // by the slow, tunnelled server sync. Reconcile the full list (teams) in the
+    // background and update when it returns. Reads default to the personal
+    // workspace (userId) anyway, so nothing waits on this.
+    const first =
+      user.name?.trim().split(" ")[0] ||
+      user.email?.split("@")[0] ||
+      "Personal";
+    setWorkspaces((prev) =>
+      prev.length
+        ? prev
+        : [
+            {
+              id: user.$id,
+              name: `${first}'s workspace`,
+              role: "owner",
+              colorFrom: "var(--color-violet-spark)",
+              colorTo: "var(--color-ember-orange)",
+              personal: true,
+            },
+          ],
+    );
+    setLoading(false);
     try {
       const dtos = await syncWorkspaces();
       setWorkspaces(dtos.map(toWorkspace));
     } catch {
-      // Fallback: local personal workspace so the shell still works.
-      const first =
-        user.name?.trim().split(" ")[0] ||
-        user.email?.split("@")[0] ||
-        "Personal";
-      setWorkspaces([
-        {
-          id: user.$id,
-          name: `${first}'s workspace`,
-          role: "owner",
-          colorFrom: "var(--color-violet-spark)",
-          colorTo: "var(--color-ember-orange)",
-          personal: true,
-        },
-      ]);
-    } finally {
-      setLoading(false);
+      // Keep the personal fallback already shown.
     }
   }, [user]);
 
