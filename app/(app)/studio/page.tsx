@@ -150,8 +150,13 @@ function StudioPageInner() {
           await Promise.all(
             completedGens.map(async (g) => {
               try {
-                const blob = await fetchGenerationAudio(g.id);
-                const url = URL.createObjectURL(blob);
+                // Prefer the presigned R2 URL from the list (direct from
+                // Cloudflare, no tunnel hop); fall back to the API only in
+                // local mode where audio_url is a relative path.
+                const url =
+                  g.audio_url && g.audio_url.startsWith("http")
+                    ? g.audio_url
+                    : URL.createObjectURL(await fetchGenerationAudio(g.id));
                 return {
                   id: g.id,
                   text: g.text,

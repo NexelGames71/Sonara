@@ -515,6 +515,10 @@ export interface Generation {
   status: string;
   created_at: string;
   card_background_id: string | null;
+  // Direct-download URL for the audio. In production this is a presigned
+  // Cloudflare R2 URL (absolute) so playback fetches straight from R2 instead
+  // of hitting the tunnel per file; in local mode it's the relative API path.
+  audio_url: string | null;
 }
 
 export interface PromoVideo {

@@ -54,6 +54,12 @@ export default function AssetsPage() {
               ts: Date.parse(g.created_at) || Date.now(),
               duration: g.duration_seconds,
               bg: cardBackgroundImageUrl(g.card_background_id),
+              // Presigned R2 URL from the list -> play() uses it directly
+              // (straight from Cloudflare, no tunnel). Absolute URL only.
+              url:
+                g.audio_url && g.audio_url.startsWith("http")
+                  ? g.audio_url
+                  : undefined,
             }))
         )
       )

@@ -124,6 +124,12 @@ function TextToSpeechInner() {
             text: g.text,
             voiceId: g.voice_id,
             ts: Date.parse(g.created_at) || Date.now(),
+            // Presigned R2 URL from the list -> playHistory plays straight from
+            // Cloudflare without a tunnel round trip (absolute URL only).
+            url:
+              g.audio_url && g.audio_url.startsWith("http")
+                ? g.audio_url
+                : undefined,
           }));
         setHistory((prev) => mergeHistory(prev, rows));
       })
