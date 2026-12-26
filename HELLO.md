@@ -1,0 +1,1 @@
+Sonara is a Next.js frontend application for the Sonara project.
